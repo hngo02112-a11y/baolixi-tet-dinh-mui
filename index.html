@@ -41,6 +41,26 @@
     100%{transform:translate3d(0,-10vh,0) scale(1.1);opacity:0}
   }
 
+  /* hoa văn phía sau tấm kính — chính nó là thứ bị bẻ cong */
+  .motif{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.42;
+    background-image:
+      radial-gradient(circle at 50% 50%, rgba(255,226,150,.7) 0 3.5px, transparent 4.5px),
+      radial-gradient(circle at 50% 50%, rgba(255,186,110,.4) 0 8px, transparent 9px),
+      radial-gradient(circle at 50% 50%, rgba(255,140,120,.3) 0 5px, transparent 6px);
+    background-size:58px 58px, 116px 116px, 116px 116px;
+    background-position:0 0, 29px 29px, 87px 87px;
+    -webkit-mask-image:radial-gradient(ellipse 82% 34% at 50% 47%, #000 30%, transparent 72%);
+    mask-image:radial-gradient(ellipse 82% 34% at 50% 47%, #000 30%, transparent 72%);
+    animation:drift 26s linear infinite}
+  @keyframes drift{to{background-position:58px 116px, 87px 145px, 145px 203px}}
+  .orbs{position:absolute;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(circle at 22% 38%, rgba(255,196,90,.3), transparent 26%),
+      radial-gradient(circle at 78% 56%, rgba(255,110,90,.26), transparent 28%),
+      radial-gradient(circle at 50% 46%, rgba(255,240,180,.2), transparent 22%);
+    filter:blur(8px)}
+  #s1 > *:not(.motif):not(.orbs){position:relative;z-index:1}
+
   #fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:70}
 
   .screen{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
@@ -59,21 +79,30 @@
 
   .titlebtn{
     position:relative;border:0;cursor:pointer;background:transparent;padding:0;
-    display:block;max-width:620px;animation:breathe 2.6s ease-in-out infinite}
-  @keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+    display:block;max-width:620px;transition:transform .3s ease-out}
+  .titlebtn:active{transform:scale(.985)}
+  /* tấm kính lỏng: nền overlay nằm dưới, lớp filter giữa, chữ trên cùng */
   .titlebtn .plate{
+    position:relative;overflow:hidden;
     padding:22px 26px;border-radius:20px;
-    background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(0,0,0,.18));
+    background:linear-gradient(180deg,rgba(74,6,20,.34),rgba(28,2,9,.46));
     border:1.5px solid rgba(243,210,122,.55);
-    box-shadow:0 18px 50px rgba(0,0,0,.45), inset 0 0 40px rgba(255,200,90,.14);
-    backdrop-filter:blur(2px)}
-  .titlebtn h1{
+    animation:breathe 2.8s ease-in-out infinite}
+  @keyframes breathe{
+    0%,100%{box-shadow:0 18px 50px rgba(0,0,0,.45), inset 0 0 4px 0 rgba(250,250,250,.45),
+            inset 0 0 40px rgba(255,200,90,.12), 0 0 0 0 rgba(255,205,110,0)}
+    50%    {box-shadow:0 18px 50px rgba(0,0,0,.45), inset 0 0 4px 0 rgba(250,250,250,.8),
+            inset 0 0 40px rgba(255,200,90,.2), 0 0 38px 2px rgba(255,205,110,.32)}
+  }
+  .glass-layer{position:absolute;inset:0;z-index:2;border-radius:inherit;pointer-events:none}
+  .lbl{position:relative;z-index:3}
+  .titlebtn h1{position:relative;z-index:3;
     margin:0;font-size:clamp(23px,7.2vw,42px);line-height:1.18;letter-spacing:.015em;
     font-weight:800;
     background:linear-gradient(180deg,#fff6d8 0%,#f7d57e 45%,#d9a53c 100%);
     -webkit-background-clip:text;background-clip:text;color:transparent;
     text-shadow:0 2px 0 rgba(0,0,0,.18);
-    filter:drop-shadow(0 4px 14px rgba(255,190,80,.35))}
+    filter:drop-shadow(0 2px 6px rgba(0,0,0,.75)) drop-shadow(0 4px 14px rgba(255,190,80,.3))}
   .tapcue{margin-top:20px;font-size:clamp(12px,3.4vw,15px);color:rgba(255,238,205,.82);
     display:flex;align-items:center;gap:9px;justify-content:center}
   .tapcue span.dot{width:7px;height:7px;border-radius:50%;background:var(--gold);
@@ -148,8 +177,10 @@
     box-shadow:0 0 14px rgba(255,210,120,.8)}
   .fallback{margin-top:16px;opacity:0;pointer-events:none;transition:opacity .5s}
   .fallback.on{opacity:1;pointer-events:auto}
-  .fallback button{font:inherit;font-size:13px;color:#ffeec6;background:rgba(0,0,0,.28);
-    border:1px solid rgba(243,210,122,.45);padding:10px 18px;border-radius:99px;cursor:pointer}
+  .fallback button{position:relative;overflow:hidden;
+    font:inherit;font-size:13px;color:#ffeec6;background:rgba(9,9,11,.35);
+    border:1px solid rgba(243,210,122,.45);padding:10px 18px;border-radius:99px;cursor:pointer;
+    box-shadow:inset 0 0 4px 0 rgba(250,250,250,.5)}
 
   .env.open .env-flap{transform:rotateX(-168deg)}
   .env.open .env-body{transform:translateY(104%);opacity:.55}
@@ -210,10 +241,12 @@
 
   <!-- 1. Tiêu đề -->
   <section class="screen on" id="s1">
+    <div class="orbs"></div>
+    <div class="motif"></div>
     <div class="lantern">🏮</div>
     <div class="eyebrow">Công ty kính gửi</div>
     <button class="titlebtn" id="titleBtn" aria-label="Mở thông báo">
-      <div class="plate"><h1 id="titleText">THÔNG BÁO THƯỞNG TẾT ĐINH MÙI</h1></div>
+      <div class="plate"><i class="glass-layer" data-glass="plate"></i><h1 id="titleText">THÔNG BÁO THƯỞNG TẾT ĐINH MÙI</h1></div>
     </button>
     <div class="tapcue"><span class="dot"></span> Nhấn vào thông báo để xem <span class="dot"></span></div>
   </section>
@@ -234,7 +267,7 @@
         <p id="hintSub">Giữ chặt máy và lắc mạnh — bao lì xì sẽ bung ra</p>
         <div class="bar"><i id="barFill"></i></div>
         <div class="fallback" id="fallback">
-          <button id="holdBtn">Không lắc được? Bấm giữ vào đây</button>
+          <button id="holdBtn"><i class="glass-layer" data-glass="pill"></i><span class="lbl">Không lắc được? Bấm giữ vào đây</span></button>
         </div>
       </div>
     </div>
@@ -303,6 +336,109 @@
               's;animation-delay:'+delay.toFixed(1)+'s;transform:scale('+s.toFixed(2)+')"></i>';
     }
     d.innerHTML = html;
+  })();
+
+  /* ============ LIQUID GLASS (iOS 26) — khúc xạ thật bằng SVG displacement ============ */
+  const getDisplacementMap = ({ height, width, radius, depth }) =>
+    "data:image/svg+xml;utf8," +
+    encodeURIComponent(`<svg height="${height}" width="${width}" viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg">
+      <style>.mix { mix-blend-mode: screen; }</style>
+      <defs>
+        <linearGradient id="Y" x1="0" x2="0"
+          y1="${Math.ceil((radius / height) * 15)}%"
+          y2="${Math.floor(100 - (radius / height) * 15)}%">
+          <stop offset="0%" stop-color="#0F0" /><stop offset="100%" stop-color="#000" />
+        </linearGradient>
+        <linearGradient id="X"
+          x1="${Math.ceil((radius / width) * 15)}%"
+          x2="${Math.floor(100 - (radius / width) * 15)}%" y1="0" y2="0">
+          <stop offset="0%" stop-color="#F00" /><stop offset="100%" stop-color="#000" />
+        </linearGradient>
+      </defs>
+      <rect x="0" y="0" height="${height}" width="${width}" fill="#808080" />
+      <g filter="blur(2px)">
+        <rect x="0" y="0" height="${height}" width="${width}" fill="#000080" />
+        <rect x="0" y="0" height="${height}" width="${width}" fill="url(#Y)" class="mix" />
+        <rect x="0" y="0" height="${height}" width="${width}" fill="url(#X)" class="mix" />
+        <rect x="${depth}" y="${depth}"
+          height="${height - 2 * depth}" width="${width - 2 * depth}"
+          fill="#808080" rx="${radius}" ry="${radius}" filter="blur(${depth}px)" />
+      </g>
+    </svg>`);
+
+  const getDisplacementFilter = ({
+    height, width, radius, depth, strength = 100, chromaticAberration = 0,
+  }) =>
+    "data:image/svg+xml;utf8," +
+    encodeURIComponent(`<svg height="${height}" width="${width}" viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <filter id="displace" color-interpolation-filters="sRGB">
+          <feImage x="0" y="0" height="${height}" width="${width}"
+            href="${getDisplacementMap({ height, width, radius, depth })}" result="displacementMap" />
+          <feDisplacementMap transform-origin="center" in="SourceGraphic" in2="displacementMap"
+            scale="${strength + chromaticAberration * 2}" xChannelSelector="R" yChannelSelector="G" />
+          <feColorMatrix type="matrix" result="displacedR"
+            values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" />
+          <feDisplacementMap in="SourceGraphic" in2="displacementMap"
+            scale="${strength + chromaticAberration}" xChannelSelector="R" yChannelSelector="G" />
+          <feColorMatrix type="matrix" result="displacedG"
+            values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" />
+          <feDisplacementMap in="SourceGraphic" in2="displacementMap"
+            scale="${strength}" xChannelSelector="R" yChannelSelector="G" />
+          <feColorMatrix type="matrix" result="displacedB"
+            values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" />
+          <feBlend in="displacedR" in2="displacedG" mode="screen" />
+          <feBlend in2="displacedB" mode="screen" />
+        </filter>
+      </defs>
+    </svg>`) + "#displace";
+
+  // Safari chưa hỗ trợ backdrop-filter: url() -> phải hạ cấp
+  var supportsGlassUrl = (function(){
+    var t = document.createElement("div");
+    t.style.cssText = "backdrop-filter: url(#test)";
+    return t.style.backdropFilter === "url(#test)" || t.style.backdropFilter === 'url("#test")';
+  })();
+
+  var GLASS_PRESET = {
+    plate: { depth: 10, strength: 100, chromaticAberration: 2, blur: 0, brightness: 1.08, saturate: 1.5 },
+    pill:  { depth: 6,  strength: 60,  chromaticAberration: 2, blur: 0, brightness: 1.3,  saturate: 1.25 }
+  };
+
+  function applyGlass(layer){
+    var host = layer.parentNode;
+    if(!host) return;
+    var box = host.getBoundingClientRect();
+    var w = Math.round(box.width), h = Math.round(box.height);
+    if(!w || !h) return;
+    var o = GLASS_PRESET[layer.getAttribute("data-glass")] || GLASS_PRESET.plate;
+    var css;
+    if(supportsGlassUrl){
+      // radius phải đọc bằng getComputedStyle, el.style sẽ ra 0 khi bo góc đặt trong CSS
+      var radius = parseFloat(getComputedStyle(host).borderRadius) || 0;
+      if(radius > Math.min(w, h) / 2) radius = Math.min(w, h) / 2;
+      css = "blur(" + (o.blur / 2) + "px) url('" +
+        getDisplacementFilter({ height: h, width: w, radius: radius, depth: o.depth,
+          strength: o.strength, chromaticAberration: o.chromaticAberration }) +
+        "') blur(" + o.blur + "px) brightness(" + o.brightness + ") saturate(" + o.saturate + ")";
+    } else {
+      css = "blur(" + Math.max(6, w / 10) + "px) saturate(180%)";
+    }
+    layer.style.backdropFilter = css;
+    layer.style.webkitBackdropFilter = css;
+  }
+
+  (function initGlass(){
+    var layers = document.querySelectorAll(".glass-layer");
+    function redrawAll(){ Array.prototype.forEach.call(layers, applyGlass); }
+    requestAnimationFrame(redrawAll);
+    addEventListener("load", redrawAll);
+    addEventListener("orientationchange", function(){ setTimeout(redrawAll, 250); });
+    if(window.ResizeObserver){
+      Array.prototype.forEach.call(layers, function(l){
+        new ResizeObserver(function(){ applyGlass(l); }).observe(l.parentNode);
+      });
+    }
   })();
 
   /* ================= ÂM THANH (tự tổng hợp, không cần file) ================= */
